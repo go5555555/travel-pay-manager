@@ -19,6 +19,8 @@ public class GroupMembers {
     @EmbeddedId
     private GroupMemberId groupMemberId;
 
+    private String userName;
+
     @CreatedDate
     @Column(updatable = false)
     private LocalDateTime createdAt;

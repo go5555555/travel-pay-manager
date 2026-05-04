@@ -1,9 +1,7 @@
 package com.example.travelpay.domain.entity;
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -14,6 +12,8 @@ import java.time.LocalDateTime;
 @EntityListeners(org.springframework.data.jpa.domain.support.AuditingEntityListener.class)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
+@Builder
 public class Expenses {
 
     @Id
@@ -24,9 +24,9 @@ public class Expenses {
 
     private Integer payUserId;
 
-    private BigDecimal amount;
-
     private String type;
+
+    private BigDecimal amount;
 
     @CreatedDate
     @Column(updatable = false)

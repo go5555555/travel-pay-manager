@@ -199,7 +199,13 @@ fabric.properties
 
 # End of https://www.toptal.com/developers/gitignore/api/intellij
 
-
-
 ### VS Code ###
 .vscode/
+
+# Spring Boot configuration
+application.properties
+application.yml
+
+# DB data (if using local file DB like H2)
+*.mv.db
+*.trace.db
