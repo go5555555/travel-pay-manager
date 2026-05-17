@@ -30,26 +30,20 @@ public class ExpenseApplicationService {
     private final ExpenseRepository expenseRepository;
     private final EventRepository eventRepository;
     private final GroupRepository groupRepository;
-    private final GroupMemberRepository groupMemberRepository;
     private final ExpenseMapper expenseMapper;
-    private final GroupMapper groupMapper;
-    private final ExpenseDomainService expenseDomainService;
 
     @Transactional
     public ExpenseResponse register(ExpenseRequest request) {
         Expenses entity = expenseMapper.toEntity(request);
         Expenses expense = expenseRepository.save(entity);
-        BigDecimal totalAmount = expense.getAmount();
+        BigDecimal totalAmount = expense.getTotalAmount();
+        Integer groupId = request.groupId();
         Integer eventId = request.eventId();
 
         Events event = eventRepository.findById(eventId).orElseThrow(() -> new EntityNotFoundException("イベントが見つかりません"));
-        Groups group = groupRepository.findById(event.getGroupId()).orElseThrow(() -> new EntityNotFoundException("グループが見つかりません"));
-        List<GroupMembers> groupMembers = groupMemberRepository.findByGroupMemberId_GroupId(group.getGroupId());
-        List<MemberResponse> memberResponse = groupMapper.toResponseList(groupMembers);
-        BigDecimal memberCount = BigDecimal.valueOf(groupMembers.size());
-        SplitResult result = expenseDomainService.splitTheBill(memberCount, totalAmount);
+        groupRepository.findById(groupId).orElseThrow(() -> new EntityNotFoundException("グループが見つかりません"));
 
-        return new ExpenseResponse(group.getGroupId(), eventId, expense.getExpenseId(), event.getEventName(), expense.getPayUserId(), expense.getType(), result.splitAmount(), result.fractionAmount(), totalAmount, memberCount, memberResponse);
+        return new ExpenseResponse(groupId, eventId, expense.getExpenseId(), event.getEventName(), expense.getPayUserId(), expense.getType(), totalAmount);
     }
 
 }

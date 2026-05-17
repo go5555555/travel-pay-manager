@@ -26,7 +26,7 @@ public class Expenses {
 
     private String type;
 
-    private BigDecimal amount;
+    private BigDecimal totalAmount;
 
     @CreatedDate
     @Column(updatable = false)
