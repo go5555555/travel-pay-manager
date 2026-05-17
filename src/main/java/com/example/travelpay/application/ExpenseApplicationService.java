@@ -39,7 +39,6 @@ public class ExpenseApplicationService {
     public ExpenseResponse register(ExpenseRequest request) {
         Expenses entity = expenseMapper.toEntity(request);
         Expenses expense = expenseRepository.save(entity);
-        System.out.println(expense);
         BigDecimal totalAmount = expense.getAmount();
         Integer eventId = request.eventId();
 
@@ -50,7 +49,7 @@ public class ExpenseApplicationService {
         BigDecimal memberCount = BigDecimal.valueOf(groupMembers.size());
         SplitResult result = expenseDomainService.splitTheBill(memberCount, totalAmount);
 
-        return new ExpenseResponse(eventId, event.getEventName(), expense.getPayUserId(), expense.getType(), result.splitAmount(), result.fractionAmount(), totalAmount, memberCount, memberResponse);
+        return new ExpenseResponse(group.getGroupId(), eventId, expense.getExpenseId(), event.getEventName(), expense.getPayUserId(), expense.getType(), result.splitAmount(), result.fractionAmount(), totalAmount, memberCount, memberResponse);
     }
 
 }
