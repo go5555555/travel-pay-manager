@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>決済登録 | Travel Pay Manager</title>
+    <title>費用登録 | Travel Pay Manager</title>
 </head>
 <body>
 <main>
@@ -14,7 +14,7 @@
         </div>
         <div>
             <label>支払った人: </label>
-            <select name="payUserId" id="payUserId">
+            <select name="creditorId" id="creditorId">
                 <option value="">選択してください</option>
                 <option th:each ="gm : ${groupMembers}"
                         th:value="${gm.groupMember.groupMemberId.userId}"
@@ -33,6 +33,6 @@
     </form>
 </main>
 <!-- JSの別ファイル読み込み -->
-<script src="/js/expense/expense-register.js" defer></script>
+<script src="/js/expense/expense.js" defer></script>
 </body>
 </html>

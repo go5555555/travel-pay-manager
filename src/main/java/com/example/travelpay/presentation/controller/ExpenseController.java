@@ -35,8 +35,10 @@ public class ExpenseController {
 
     @PostMapping("/register")
     @ResponseBody
-    public ResponseEntity<ExpenseResponse> expenseRegister(@RequestBody ExpenseRequest request) {
+    public ResponseEntity<ExpenseResponse> register(@RequestBody ExpenseRequest request) {
         ExpenseResponse response = expenseApplicationService.register(request);
+
+
         return ResponseEntity.ok(response);
     }
 }

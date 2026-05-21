@@ -22,7 +22,7 @@ public class Expenses {
 
     private Integer eventId;
 
-    private Integer payUserId;
+    private Integer creditorId;
 
     private String type;
 
