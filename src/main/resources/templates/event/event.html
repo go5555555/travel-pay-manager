@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta charset="UTF-8">
+    <title>イベント一覧</title>
+</head>
+<body>
+<h2 th:text="${group.group.groupName} + ' のイベント一覧'"></h2>
+
+<ul>
+    <li th:each="ev : ${events}" style="list-style: none; margin-bottom: 10px;">
+        <a th:href="@{/expense/form/{groupId}/{eventId}(groupId=${group.group.groupId}, eventId=${ev.event.eventId})}"
+           th:text="${ev.event.eventName}"
+           style="cursor: pointer; color: blue; text-decoration: underline;">
+        </a>
+    </li>
+</ul>
+
+</body>
+</html>

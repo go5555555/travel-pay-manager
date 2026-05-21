@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>決済登録</title>
+</head>
+<body>
+<main>
+    <h2 th:text="|${group.group.groupName} : ${event.event.eventName}　の ${expense.expense.type}　割り勘金額登録|">割り勘金額登録</h2>
+    <h3 th:text="|建て替えたメンバー：${creditor.groupMember.userName}|"></h3>
+    <h3 th:text=|建て替え済み金額：${#numbers.formatInteger(expense.expense.totalAmount,1)}円|></h3>
+    <form id="settlementForm">
+        <div>
+            <input type="hidden" id="expenseId" th:value="${expense.expense.expenseId}" required>
+            <input type="hidden" id="creditorId" th:value="${expense.expense.creditorId}" required>
+            <input type="hidden" id="correctTotal" th:value="${expense.expense.totalAmount}">
+        </div>
+        <div>
+            <label>＜割り勘金額振り分け＞ </label>
+                <ul>
+                    <li th:each="gm : ${groupMembers}">
+                        <span th:text="${gm.groupMember.userName}" style="display: inline-block; width: 100px;"></span>
+                        <input type="number"
+                               class="member-amount"
+                               th:data-user-id="${gm.groupMember.groupMemberId.userId}"
+                               th:value="${splitResult.splitAmount}"
+                               required> 円
+                    </li>
+                </ul>
+        </div>
+        <button type="button" id="splitAmountSubmit">登録する</button>
+    </form>
+</main>
+<script src="/js/settlement/settlement-validate.js" defer></script>
+<script src="/js/settlement/settlement.js" defer></script>
+</body>
+</html>

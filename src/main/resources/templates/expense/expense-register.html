@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>費用登録 | Travel Pay Manager</title>
+</head>
+<body>
+<main>
+    <h2 th:text="|${group.group.groupName} : ${event.event.eventName}　の新規決済登録|">新規決済登録</h2>
+    <form id="settlementForm">
+        <div>
+            <input type="hidden" id="groupId" th:value="${group.group.groupId}" required>
+            <input type="hidden" id="eventId" th:value="${event.event.eventId}" required>
+        </div>
+        <div>
+            <label>支払った人: </label>
+            <select name="creditorId" id="creditorId">
+                <option value="">選択してください</option>
+                <option th:each ="gm : ${groupMembers}"
+                        th:value="${gm.groupMember.groupMemberId.userId}"
+                        th:text="${gm.groupMember.userName}"></option>
+            </select>
+        </div>
+        <div>
+            <label>種類: </label>
+            <input type="text" id="type" required>
+        </div>
+        <div>
+            <label>支払総額: </label>
+            <input type="number" id="totalAmount" required>
+        </div>
+        <button type="button" id="totalAmountSubmit">登録する</button>
+    </form>
+</main>
+<!-- JSの別ファイル読み込み -->
+<script src="/js/expense/expense.js" defer></script>
+</body>
+</html>
